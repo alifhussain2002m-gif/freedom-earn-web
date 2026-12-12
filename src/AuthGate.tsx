@@ -36,6 +36,6 @@ export default function AuthGate() {
     <h1>আপনার অ্যাকাউন্টে লগইন করুন</h1><p>Android অ্যাপে ব্যবহৃত একই Google অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</p>
     {error&&<div className="auth-error" role="alert">{error}</div>}
     <button className="auth-submit" type="button" disabled={busy} onClick={login}><Chrome size={18}/>{busy?"Google লগইন হচ্ছে…":"Continue with Google"}</button>
-    <div className="auth-safety"><ShieldCheck size={16}/> শুধু বিদ্যমান Google অ্যাকাউন্টে লগইন। নতুন অ্যাকাউন্ট তৈরি, Firestore পরিবর্তন বা Wallet লেনদেন করা হয় না।</div>
+    <div className="auth-safety"><ShieldCheck size={16}/> Google Sign-In Firebase Authentication-এ নতুন পরিচয়ও তৈরি করতে পারে। এই Web App এখনো Firestore প্রোফাইল/ব্যালেন্স পড়ে না এবং কোনো Wallet বা আর্থিক লেনদেন করে না।</div>
   </section></main>;
 }
