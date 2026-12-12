@@ -12,11 +12,11 @@ async function scan(dir) {
     if (item.isDirectory()) await scan(path);
     else if (/\.(ts|tsx|js|jsx)$/.test(item.name)) {
       const source = await readFile(path, "utf8");
-      if (/-----BEGIN PRIVATE KEY-----|\"type\"\s*:\s*\"service_account\"/.test(source)) failures.push("Possible privileged credential found in " + path);
-      if (/getFirestore\s*\(|writeBatch\s*\(|runTransaction\s*\(/.test(source)) failures.push("Firestore access/write code requires separate review: " + path);
+      if (/-----BEGIN PRIVATE KEY-----|"type"\s*:\s*"service_account"/.test(source)) failures.push("Possible privileged credential found in " + path);
+      if (/\b(writeBatch|runTransaction|addDoc|setDoc|updateDoc|deleteDoc)\s*\(/.test(source)) failures.push("Firestore write API is prohibited in read-only phase: " + path);
     }
   }
 }
 await scan(join(root, "src"));
 if (failures.length) { console.error("Web safety check FAILED:"); for (const failure of failures) console.error("- " + failure); process.exit(1); }
-console.log("Web safety check passed: Firebase client only; no privileged credentials or Firestore access.");
+console.log("Web safety check passed: Firebase client only; Firestore writes and privileged credentials are absent.");
