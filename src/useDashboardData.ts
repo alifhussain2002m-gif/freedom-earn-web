@@ -47,9 +47,9 @@ export function useDashboardData(user: User) {
         setData({
           profile: { id: profileSnap.id, ...profileSnap.data() },
           wallet: walletSnap.exists() ? walletSnap.data() : null,
-          plans: rows(plansSnap).sort((a,b)=>(a.displayOrder??0)-(b.displayOrder??0)),
+          plans: rows(plansSnap).sort((a: any,b: any)=>(a.displayOrder??0)-(b.displayOrder??0)),
           tasks: rows(tasksSnap).filter((x:any)=>!x.archived),
-          folders: rows(foldersSnap).sort((a,b)=>(a.displayOrder??0)-(b.displayOrder??0)),
+          folders: rows(foldersSnap).sort((a: any,b: any)=>(a.displayOrder??0)-(b.displayOrder??0)),
           referrals: rows(referralsSnap), submissions: rows(submissionsSnap),
           transactions: rows(transactionsSnap), withdrawals: rows(withdrawalsSnap),
           loading: false, error: ""
