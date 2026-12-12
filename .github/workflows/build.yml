@@ -21,5 +21,7 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Check preview isolation
+        run: npm run check:safety
       - name: Build web app
         run: npm run build
