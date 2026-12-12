@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, User } from "firebase/auth";
 import { Chrome, LockKeyhole, ShieldCheck } from "lucide-react";
 import { auth } from "./firebase";
-import App from "./App";
+import LiveDashboard from "./LiveDashboard";
 
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: "select_account" });
@@ -30,12 +30,12 @@ export default function AuthGate() {
     } finally { setBusy(false); }
   }
   if(checking)return <div className="auth-loading">Freedom Earn নিরাপদ সংযোগ যাচাই করছে…</div>;
-  if(user)return <><div className="auth-session"><span><ShieldCheck size={15}/>{user.email??"Google account"}</span><button onClick={()=>signOut(auth)}>লগআউট</button></div><App/></>;
+  if(user)return <><div className="auth-session"><span><ShieldCheck size={15}/>{user.email??"Google account"}</span><button onClick={()=>signOut(auth)}>লগআউট</button></div><LiveDashboard user={user}/></>;
   return <main className="auth-page"><section className="auth-card">
     <div className="auth-mark"><LockKeyhole size={25}/></div><div className="auth-kicker">FREEDOM EARN WEB</div>
     <h1>আপনার অ্যাকাউন্টে লগইন করুন</h1><p>Android অ্যাপে ব্যবহৃত একই Google অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</p>
     {error&&<div className="auth-error" role="alert">{error}</div>}
     <button className="auth-submit" type="button" disabled={busy} onClick={login}><Chrome size={18}/>{busy?"Google লগইন হচ্ছে…":"Continue with Google"}</button>
-    <div className="auth-safety"><ShieldCheck size={16}/> Google Sign-In Firebase Authentication-এ নতুন পরিচয়ও তৈরি করতে পারে। এই Web App এখনো Firestore প্রোফাইল/ব্যালেন্স পড়ে না এবং কোনো Wallet বা আর্থিক লেনদেন করে না।</div>
+    <div className="auth-safety"><ShieldCheck size={16}/> Google Sign-In নতুন Firebase Auth পরিচয় তৈরি করতে পারে। ড্যাশবোর্ডে ঢুকতে আগে থেকে থাকা Android users/{'{uid}'} প্রোফাইল প্রয়োজন। কোনো তথ্য লেখা বা আর্থিক কাজ করা হয় না।</div>
   </section></main>;
 }
