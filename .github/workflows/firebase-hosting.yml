@@ -24,11 +24,12 @@ jobs:
         run: npm run check:safety
       - name: Build web app
         run: npm run build
-      - name: Deploy to Firebase Hosting
-        if: ${{ secrets.FIREBASE_TOKEN != '' }}
-        run: npx --yes firebase-tools@latest deploy --only hosting --project freedom-earn-f7833 --token "${FIREBASE_TOKEN}"
+      - name: Deploy to Firebase Hosting when credential is configured
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
-      - name: Report missing deployment credential
-        if: ${{ secrets.FIREBASE_TOKEN == '' }}
-        run: echo "::warning::Build passed, but Firebase Hosting deployment was skipped because FIREBASE_TOKEN is not configured in repository Actions secrets."
+        run: |
+          if [ -n "$FIREBASE_TOKEN" ]; then
+            npx --yes firebase-tools@latest deploy --only hosting --project freedom-earn-f7833 --token "$FIREBASE_TOKEN"
+          else
+            echo "::warning::Build passed, but Hosting deployment was skipped. Add FIREBASE_TOKEN to repository Actions secrets."
+          fi
