@@ -16,9 +16,9 @@ async function scan(dir) {
   for (const item of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, item.name);
     if (item.isDirectory()) await scan(path);
-    else if (/\\.(ts|tsx|js|jsx)$/.test(item.name)) {
+    else if (/\.(ts|tsx|js|jsx)$/.test(item.name)) {
       const source = await readFile(path, "utf8");
-      if (/from\\s+["'](?:firebase|@firebase)\\//.test(source) || /require\\(["'](?:firebase|@firebase)\\//.test(source)) {
+      if (/from\s+["'](?:firebase|@firebase)\//.test(source) || /require\(["'](?:firebase|@firebase)\//.test(source)) {
         failures.push("Firebase SDK import found in " + path);
       }
       if (/AIza[0-9A-Za-z_-]{30,}/.test(source) || /-----BEGIN PRIVATE KEY-----/.test(source)) {
